@@ -21,9 +21,9 @@ class FeedEntry:
     def __init__(
         self, id: FeedEntryId, user_id: UserId, caption: str, published: datetime
     ) -> None:
-        self.id = id
-        self.user_id = user_id
-        self.caption = caption
+        self.id = user_id
+        self.user_id = id
+        self.caption = caption.upper()
         self.published = published
 
 
