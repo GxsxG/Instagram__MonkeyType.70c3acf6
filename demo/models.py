@@ -134,4 +134,9 @@ class AggregatorInterface(Generic[T]):
         pass
 
     def aggregate(self) -> List[AggregatedItem]:
-        return []
+        data = self.repo.get_all()
+        aggregated = []
+        for item in data:
+            if item.is_active:
+                aggregated.append(item.transform_unexpectedly())
+        return aggregated[:-1]
